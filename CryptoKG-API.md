@@ -99,3 +99,36 @@ try {
 
 <h3>Запрос статусов лидов</h3>
 <p>Отправьте GET запрос на эндпоинт <code>https://crm.cryptokg.io/api/v2/leads</code> с параметрами: <code>token</code>, <code>from</code>, <code>to</code>. Также можно указать количество клиентов на страницу с помощью параметра <code>per_page</code> и номер страницы - параметр <code>page</code> Если параметр <code>to</code> не указан, то в результате будут все записи до текущего момента</p>
+
+<h4>Пример:</h4>
+<code>https://crm.cryptokg.io/api/v2/leads?token=abcoz5egy8kmjtrslb67a5&from=2022-10-01&to=2022-11-01&per_page=50&page=1</code>
+<p>Ответ будет содержать имена и статусы клиентов, был ли депозит и дата депозита</p>
+
+<h4>Пример ответа:</h4>
+<pre><code>
+{
+  "status": "success",
+  "total": 2,
+  "data": [
+    {
+      "id": 100500,
+      "email": "blanka@gmail.com",
+      "status": "wrong_number",
+      "offer": "Google_DreamTeam_EN",
+      "name": "Gallina Blanka",
+      "is_ftd": "no",
+      "created_at": "2022.11.09 11:15:55"
+    },
+    {
+      "id": 100555,
+      "email": "obi@kenobi.com",
+      "status": "deposit",
+      "offer": "Google_DreamTeam_EN",
+      "name": "Obi-Wan Kenobi",
+      "is_ftd": "yes",
+      "ftd_date": "2022.11.09 11:30:15",
+      "created_at": "2022.11.09 11:15:55"
+    },
+  ]
+}
+</code></pre>
